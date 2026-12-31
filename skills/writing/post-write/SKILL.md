@@ -49,7 +49,7 @@ If `gh` rejects the `blockedBy` / `subIssuesSummary` fields, it's too old: ask t
 
 ## Step 1 — Read the repo's conventions
 
-Read the `## Article conventions` section of this repo's `CLAUDE.md`. It defines the output path (and the category/directory for each mode), frontmatter fields, series and numbering, where images go and how a cover diagram is made, the verify/build command, the preview URL, and the voice file (`Voice file: <path>`; `Voice examples:` and `Voice limits:` are optional and only `writing-voice` reads them). **If the section is missing, or any key you need is still `<fill in>`, stop and ask the author.** Don't guess conventions from existing files.
+Read the `## Article conventions` section of this repo's `CLAUDE.md`. It defines the output path (and the category/directory for each mode), frontmatter fields, series and numbering, where images go and how a cover diagram is made, the verify/build command, the preview URL, and the voice file (`Voice file: <path>`; `Voice samples:`, the posts to read before drafting, is optional; so are `Voice examples:` and `Voice limits:`, which only `writing-voice` reads). **If the section is missing, or any key you need is still `<fill in>`, stop and ask the author.** Don't guess conventions from existing files.
 
 Then branch:
 
@@ -88,7 +88,7 @@ Link what you find, with the anchor for a section (use the anchor the site actua
 
 ## Step 2c — Outline, confirmed in the session
 
-Skip this step when the issue already has `status: approved` and an outline in its body.
+Skip this step when the issue already has `status: approved` and an outline in its body. One part still applies: a `review` whose outline has no `## Author's answers` gets those questions (item 3 below) in one message before Step 3.
 
 The type was chosen with the author when the card was opened (the body's `## Post type`): write the outline for that type and don't ask about the type again.
 
@@ -114,6 +114,9 @@ The type was chosen with the author when the card was opened (the body's `## Pos
 ## Not writing
 - What is deliberately left out, and why.
 
+## Author's answers
+<!-- The questions asked in item 3, and what the author said, word for word. Skipped ones say 「沒回答」. -->
+
 ## Source map
 <!-- Required when a source is a note-like file: always for review / research, and for intro from a file. -->
 | Source section / point | Goes to section | If left out: why |
@@ -130,11 +133,17 @@ For note-like sources, list **every** source section in the source map, so the a
 
 **2. Check it once with a fresh subagent.** Give it only the issue and these instructions: read only the sources under `## Sources` and the repo's `## Article conventions`; check that every section of each note-like source has a source-map row pointing at a real outline section or a reason, that what each section cites exists in the sources and says what the outline claims, that the frontmatter and cover follow the conventions, and that each acceptance criterion can be checked by a reader; change nothing and report only what it confirmed. Check each finding yourself, fix the outline, and record the count under `## Outline check`. One round: nothing is sent for another check.
 
-**3. Ask the author to confirm it in the session.** Show the main thread, the sections, the "not writing" list and anything the source map drops. Every open question (unconfirmed AI content, a choice the sources leave open) goes out in one message, each with the source's exact words, a line on why it matters to the post, and lettered options that each say what changes in the post, so the author can answer in one line (「1A 2C」); a bare yes/no question makes the author come back for the context. Revise the body until they confirm. Then update the header line to `Confirmed by the author on <YYYY-MM-DD>`, set `status: approved` (removing any other `status:` label), and post a 🤖 comment saying the outline was confirmed.
+**3. Ask the author to confirm it in the session.** Show the main thread, the sections, the "not writing" list and anything the source map drops. Every open question (unconfirmed AI content, a choice the sources leave open) goes out in one message, each with the source's exact words, a line on why it matters to the post, and lettered options that each say what changes in the post, so the author can answer in one line (「1A 2C」); a bare yes/no question makes the author come back for the context.
+
+**Ask what the author felt, before drafting.** What the author rewrites most isn't wording but their own impressions and new thoughts, which no source or voice rule holds. For a `review` (travel and food included), the same message carries 2–3 open questions about it; for the other types, only where the outline needs a judgement the sources don't give. Aim each at one concrete spot in the sources (「這間店你只寫了『沒興趣』，是貴、是擠，還是別的？」), never a general 「有什麼感想」, never with a suggested answer, and don't ask what the sources already say. The author may skip any. Put the answers word for word under `## Author's answers` in the outline: they are a source like the others, and a skipped one means the post says nothing there.
+
+Revise the body until they confirm. Then update the header line to `Confirmed by the author on <YYYY-MM-DD>`, set `status: approved` (removing any other `status:` label), and post a 🤖 comment saying the outline was confirmed.
 
 ## Step 3 — Write
 
 Follow the approved outline: its main thread, sections, and its "not writing" list.
+
+**Read the author before writing.** Read the voice file and the `Voice samples:` closest to this kind of post first, so the draft starts in the author's voice instead of being patched into it. From the samples take only tone and rhythm (`writing-voice` says how).
 
 **`post-type: devlog`: reconstruct the decision path.**
 - Pick **one** main thread. Not everything that happened goes in.
@@ -180,7 +189,7 @@ On a public repo the PR is public but the sources usually aren't, and the parts 
 
 ## Step 4 — Voice: `writing-voice` 套用
 
-Run the `writing-voice` skill, branch 套用, on the draft. It reads the repo's voice file and owns the rules; don't apply voice rules from memory here.
+Run the `writing-voice` skill, branch 套用, on the draft. It reads the repo's samples and voice file and owns the rules; don't apply voice rules from memory here. Expect few changes: it fixes sentences that clearly break a rule and leaves the rest.
 
 Then **recheck the source map**: the voice pass can drop or merge sentences. Any row whose content is no longer in the post gets a reason (e.g. `writing-voice: 重複`), or the content goes back in. A sentence the author wrote in their own note is never dropped by the voice pass (`writing-voice` says so); if one was, restore it.
 
@@ -274,6 +283,7 @@ Example (made-up): `Report: #46 · draft ready · next: edit the draft · https:
 - [ ] Every vault page the blog already covers is linked: `wiki:` for posts that list it, a path + anchor for a section or a post that doesn't; only missing ones stay pending.
 - [ ] The post has a cover (a source image, or a diagram from the post's own content).
 - [ ] Public repo: screenshots, diagrams, run output and the PR body use made-up data (no account IDs, emails, tokens, internal URLs, private repo names).
+- [ ] The voice file and samples were read before drafting; a `review` had its 2–3 questions asked, and nothing was made up for a skipped one.
 - [ ] `writing-voice` 套用 ran before hand-over; 收納 ran after the author's edits, and approved rules are in their own voice PR, linked from this one (with a separate `voice: 整併` commit before the 收納 one when the rules file was over its limit).
 - [ ] Source map rechecked after the voice pass and after the author's edits, with author changes labelled.
 - [ ] Verify passed, including 375px and dark mode, after the last table/image; back-links from published posts checked.
