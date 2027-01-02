@@ -216,8 +216,8 @@ GitHub 的預設 labels（`bug`、`enhancement`、`wontfix`…）不使用；`is
 | `dev/issue-workflow-setup` | 在 `/setup-matt-pocock-skills` 之後，替 repo 安裝（或修復）issue 工作流程：labels、agent 文件裡的 label 對應、共用 workflow 的 caller、PR 範本，以及 `CLAUDE.md` 的 `## Issue workflow` / `## Public repo` 段落 |
 | `dev/issue-ship` | 出貨 `/implement` 或 `/implement-spec` 做完的工作：verify、用 `pr` 寫 PR 本文、用 `security-audit` 和 `code-review` 審查最多 3 輪、依 Door 與審查結果決定 risk label；從不 merge |
 | `dev/article-request` | 把工作變成文章 repo 裡的一張文章卡：在做這項工作的 session 裡執行，它會從對話寫出素材；也可以從某個 PR 或任何檔案開始 |
-| `writing/post-write` | 用四種模式之一（devlog、intro、review、research）撰寫文章 issue：先寫大綱讓作者在 session 裡確認，再依文章 repo 的慣例寫草稿，附封面、替 `wiki:` 目標加上部落格連結，並替筆記來源附來源對照表；開 PR 前先把草稿交給作者編輯 |
-| `writing/writing-voice` | 把 repo 的語氣規則套用到文章上（套用）；作者編輯後，提出新的規則或範例讓作者核准（收納）；規則檔超過大小上限（預設 8 KB / 25 條規則）時，提出合併、一般化與淘汰的建議，並列出規則與範例的衝突交給作者決定（整併）。規則放在各 repo 的語氣規則檔（`Voice file:`），額外範例放在它的範例資料夾（`Voice examples:`），不在 skill 裡 |
+| `writing/post-write` | 用四種模式之一（devlog、intro、review、research）撰寫文章 issue：先寫大綱讓作者在 session 裡確認（評論類會附 2–3 個感受問題），讀過作者的範本文章後，再依文章 repo 的慣例寫草稿，附封面、替 `wiki:` 目標加上部落格連結，並替筆記來源附來源對照表；開 PR 前先把草稿交給作者編輯 |
+| `writing/writing-voice` | 先讀作者的範本文章，再只修明顯違反 repo 語氣規則的地方（套用）；作者編輯後，提出新的規則或範例讓作者核准，一次最多 3 項要決定，並記下草稿漏掉的規則（收納）；規則檔超過大小上限（預設規則文字 8 KB / 25 條規則，不計範例）時，提出合併、一般化與淘汰的建議，並列出規則與範例的衝突交給作者決定（整併）。規則放在各 repo 的語氣規則檔（`Voice file:`），額外範例放在它的範例資料夾（`Voice examples:`），範本文章列在 `Voice samples:`，不在 skill 裡 |
 
 ## Shared workflows
 
